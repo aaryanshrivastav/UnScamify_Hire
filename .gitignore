@@ -1,0 +1,95 @@
+# ─── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+wheels/
+.installed.cfg
+lib/
+lib64/
+
+# ─── Virtual Environments ─────────────────────────────────────────────────────
+venv/
+.venv/
+env/
+ENV/
+.env/
+.ENV/
+
+# ─── Environment Variables ────────────────────────────────────────────────────
+.env
+# Keep the example file tracked:
+!.env.example
+
+# ─── ML Artifacts & Models ────────────────────────────────────────────────────
+# Ignore all trained model binaries — they are too large for version control
+# and must be generated via the retraining workflow.
+app/ml/models/*.joblib
+app/ml/models/*.pkl
+app/ml/models/*.bin
+
+# DO track the registry and any seed/placeholder files:
+!app/ml/models/registry.json
+
+# ─── Training Data ────────────────────────────────────────────────────────────
+data/
+!data/.gitkeep
+
+# ─── Database ─────────────────────────────────────────────────────────────────
+*.db
+*.sqlite3
+
+# ─── Alembic Generated Versions (keep the folder; ignore auto-generated noise)
+# alembic/versions/*.py  ← uncomment if you want to exclude migration files
+
+# ─── Testing & Coverage ───────────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+*.log
+*.prof
+
+# ─── IDE & OS ─────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# ─── Jupyter / Notebooks ──────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb
+
+# ─── EasyOCR / Torch model caches ────────────────────────────────────────────
+# EasyOCR downloads large model weights to a local cache directory
+.EasyOCR/
+~/.EasyOCR/
+
+# ─── NLTK Data ────────────────────────────────────────────────────────────────
+# NLTK downloads corpora to a local data directory
+nltk_data/
+
+# ─── Logs ─────────────────────────────────────────────────────────────────────
+logs/
+*.log
+
+# ─── Temporary Files ─────────────────────────────────────────────────────────
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp

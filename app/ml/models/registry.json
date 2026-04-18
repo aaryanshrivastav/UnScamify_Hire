@@ -1,0 +1,4 @@
+{
+  "text_model": "text_model.joblib",
+  "meta_model": "meta_model.joblib"
+}

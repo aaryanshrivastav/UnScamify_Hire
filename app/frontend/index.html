@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ScamHire Review</title>
+    <link rel="stylesheet" href="/frontend/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">ScamHire MVP</p>
+          <h1>Job fraud review</h1>
+        </div>
+        <form class="case-loader" id="case-loader">
+          <label class="sr-only" for="case-id-input">Case ID</label>
+          <input id="case-id-input" name="case_id" placeholder="Load case ID" autocomplete="off" />
+          <button class="icon-button" type="submit" title="Load case" aria-label="Load case">
+            <span aria-hidden="true">></span>
+          </button>
+        </form>
+      </header>
+
+      <section class="workspace" aria-live="polite">
+        <form class="panel analyze-panel" id="analyze-form">
+          <div class="panel-heading">
+            <h2>Analyze posting</h2>
+            <button class="ghost-button" id="sample-button" type="button">Fill sample</button>
+          </div>
+
+          <div class="field-grid">
+            <label>
+              External ID
+              <input name="external_id" required placeholder="job-123" />
+            </label>
+            <label>
+              Company
+              <input name="company" required placeholder="Acme Corp" />
+            </label>
+            <label>
+              Title
+              <input name="title" required placeholder="Remote data entry assistant" />
+            </label>
+            <label>
+              Location
+              <input name="location" required placeholder="Remote" />
+            </label>
+            <label>
+              URL
+              <input name="url" type="url" placeholder="https://example.com/job" />
+            </label>
+            <label>
+              Salary range
+              <input name="salary_range" placeholder="$80k-$100k" />
+            </label>
+          </div>
+
+          <label>
+            Description
+            <textarea name="description" required rows="8" placeholder="Paste the job description here"></textarea>
+          </label>
+
+          <details class="advanced-fields">
+            <summary>Additional signals</summary>
+            <div class="field-grid">
+              <label>
+                Emails
+                <input name="emails" placeholder="hr@example.com, recruiter@gmail.com" />
+              </label>
+              <label>
+                Domains
+                <input name="domains" placeholder="example.com, careers.example.com" />
+              </label>
+            </div>
+            <label>
+              OCR text
+              <textarea name="ocr_text" rows="4" placeholder="Text extracted from a screenshot"></textarea>
+            </label>
+          </details>
+
+          <button class="primary-button" type="submit">
+            <span aria-hidden="true">></span>
+            Analyze
+          </button>
+        </form>
+
+        <section class="panel results-panel" id="results-panel">
+          <div class="empty-state" id="empty-state">
+            <p class="eyebrow">No case loaded</p>
+            <h2>Submit a posting to see risk, signals, confidence, and feedback.</h2>
+          </div>
+
+          <div class="result-content hidden" id="result-content">
+            <div class="result-header">
+              <div>
+                <p class="eyebrow">Case result</p>
+                <h2 id="result-label">Pending</h2>
+              </div>
+              <div class="score-ring" id="score-ring">
+                <span id="score-value">0%</span>
+              </div>
+            </div>
+
+            <div class="summary-band" id="summary-band"></div>
+
+            <div class="metric-row">
+              <div>
+                <span>Status</span>
+                <strong id="case-status">-</strong>
+              </div>
+              <div>
+                <span>Confidence</span>
+                <strong id="confidence-level">-</strong>
+              </div>
+              <div>
+                <span>Method</span>
+                <strong id="analysis-method">-</strong>
+              </div>
+            </div>
+
+            <section class="result-section">
+              <h3>Signals</h3>
+              <ul class="signal-list" id="signal-list"></ul>
+            </section>
+
+            <details class="trace-panel">
+              <summary>Analysis trace</summary>
+              <ol id="trace-list"></ol>
+            </details>
+
+            <form class="feedback-form" id="feedback-form">
+              <div class="panel-heading">
+                <h3>Human feedback</h3>
+                <span class="feedback-state" id="feedback-state">Not submitted</span>
+              </div>
+              <div class="segmented-control" role="radiogroup" aria-label="Feedback label">
+                <label><input type="radio" name="actual_label" value="fraud" required /> Fraud</label>
+                <label><input type="radio" name="actual_label" value="suspicious" /> Suspicious</label>
+                <label><input type="radio" name="actual_label" value="clear" /> Clear</label>
+              </div>
+              <label>
+                Comment
+                <textarea name="comment" rows="3" placeholder="Optional reviewer note"></textarea>
+              </label>
+              <button class="secondary-button" type="submit">
+                <span aria-hidden="true">+</span>
+                Submit feedback
+              </button>
+            </form>
+          </div>
+        </section>
+      </section>
+
+      <div class="toast hidden" id="toast"></div>
+    </main>
+
+    <script src="/frontend/app.js" defer></script>
+  </body>
+</html>
