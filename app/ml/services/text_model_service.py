@@ -8,15 +8,13 @@ class TextModelService:
     """
     Handles loading the trained text model and making predictions.
     """
-    def __init__(self, model_path: str):
-        self.models_dir = model_path
-        self.registry_path = os.path.join(model_path, "registry.json")
+    def __init__(self, models_dir: str):
+        self.models_dir = models_dir
+        self.registry_path = os.path.join(models_dir, "registry.json")
         self.preprocessor = TextPreprocessor()
         self._model = None
         
-        if os.path.isfile(model_path):
-            self._model = joblib.load(model_path)
-        elif os.path.exists(self.registry_path):
+        if os.path.exists(self.registry_path):
             with open(self.registry_path, 'r') as f:
                 registry = json.load(f)
             model_file = registry.get("text_model", "text_model.joblib")
@@ -38,14 +36,16 @@ class TextModelService:
 
         try:
             processed = self.preprocessor.preprocess(text)
-            # Predict probability for class 1 (scam)
+            # Predict probability for both classes
             # pipeline.predict_proba returns [[prob_0, prob_1]]
-            prob = self._model.predict_proba([processed])[0][1]
+            probs = self._model.predict_proba([processed])[0]
+            prob_scam = float(probs[1])
+            max_prob = float(max(probs))
             
             return {
-                "ml_score": round(float(prob), 4),
-                "is_scam": bool(self._model.predict([processed])[0]),
-                "confidence": round(float(max(self._model.predict_proba([processed])[0])), 4)
+                "ml_score": round(prob_scam, 4),
+                "is_scam": bool(prob_scam > 0.5),
+                "confidence": round(max_prob, 4)
             }
         except Exception as e:
             return {"error": str(e), "score": 0.0}
@@ -57,7 +57,6 @@ class TextModelService:
         base_result = self.predict(text)
         if "error" in base_result:
             return base_result
-            
         try:
             processed = self.preprocessor.preprocess(text)
             

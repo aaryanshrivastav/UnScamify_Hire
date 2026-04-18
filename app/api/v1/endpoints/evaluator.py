@@ -16,10 +16,10 @@ feedback_service = FeedbackIngestionService()
 def create_evaluation(
     *, session: Session = Depends(get_session), data: EvaluationCreate
 ):
-    """
-    Submits a job posting for fraud analysis and returns the complete case output.
-    """
-    return orchestrator.analyze(session, data)
+    try:
+        return orchestrator.analyze(session, data)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Analysis failed: {str(e)}")
 
 @router.get("/{case_id}", response_model=EvaluationResult)
 def get_evaluation(

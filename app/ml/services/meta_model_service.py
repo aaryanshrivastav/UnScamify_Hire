@@ -8,16 +8,13 @@ class MetaModelService:
     """
     Service for the final risk aggregation model.
     """
-    def __init__(self, model_path: str):
-        self.models_dir = model_path
-        self.registry_path = os.path.join(model_path, "registry.json")
+    def __init__(self, models_dir: str):
+        self.models_dir = models_dir
+        self.registry_path = os.path.join(models_dir, "registry.json")
         self._bundle = None
         self._model = None
         
-        if os.path.isfile(model_path):
-            self._bundle = joblib.load(model_path)
-            self._model = self._bundle.get("model")
-        elif os.path.exists(self.registry_path):
+        if os.path.exists(self.registry_path):
             with open(self.registry_path, 'r') as f:
                 registry = json.load(f)
             model_file = registry.get("meta_model", "meta_model.joblib")

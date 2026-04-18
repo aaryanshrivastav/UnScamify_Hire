@@ -4,6 +4,8 @@ from typing import Optional
 class Settings(BaseSettings):
     PROJECT_NAME: str = "Fraud Risk Platform"
     API_V1_STR: str = "/api/v1"
+    ENVIRONMENT: str = "development"
+    SECRET_KEY: Optional[str] = None
     
     # Database
     POSTGRES_SERVER: str = "localhost"
@@ -13,8 +15,10 @@ class Settings(BaseSettings):
     DATABASE_URL: Optional[str] = None
 
     # Model artifacts
-    ML_MODEL_PATH: str = "./app/ml/models/fraud_v1.joblib"
-    META_MODEL_PATH: str = "./app/ml/models/meta_model.joblib"
+    ML_MODEL_PATH: str = "./app/ml/models"
+    META_MODEL_PATH: str = "./app/ml/models"
+    ENABLE_OCR: bool = False
+    ML_THRESHOLD: float = 0.70
 
     @property
     def sync_database_url(self) -> str:

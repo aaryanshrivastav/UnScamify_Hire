@@ -29,6 +29,9 @@ class FeedbackIngestionService:
 
         normalized_label = self._normalize_label(data.actual_label)
         self._validate_label(normalized_label)
+        
+        # Retroactively update case label so entity memory system learns from it
+        case.final_label = normalized_label
 
         feedback = session.get(Feedback, case_id)
         if feedback:
@@ -53,6 +56,7 @@ class FeedbackIngestionService:
 
         session.commit()
         session.refresh(feedback)
+        session.refresh(case)
 
         return {
             "case_id": str(case_id),

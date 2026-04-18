@@ -1,14 +1,22 @@
-# ScamHire — Fraud Risk Detection Platform
+# UnScammify:Hire
 
-> A production-oriented MVP for detecting fraudulent job postings using a hybrid deterministic + machine learning pipeline, built on FastAPI and PostgreSQL.
+UnScammify:Hire helps teams identify hiring scams and verify whether a company appears trustworthy before time, money, or candidate data is lost.
 
----
+## What It Does
 
-## Overview
+Given a job post (and optional URL, emails, domains, and screenshot OCR text), the platform returns:
 
-ScamHire analyzes job postings for fraud signals across multiple dimensions and produces an interpretable, confidence-weighted risk verdict. The system is designed to be modular, auditable, and incrementally improvable as labeled data accumulates.
+- A trust risk score from 0 to 1
+- A final label such as fraud, suspicious, or clear
+- Confidence level for decision quality
+- Human-readable top signals that explain why
+- A feedback endpoint for continuous model improvement
 
-### Core Pipeline
+## Why It Matters
+
+Hiring scams are fast, adaptive, and expensive. UnScammify:Hire combines rules, machine learning, and explainability so recruiters and operations teams can quickly decide whether a company and posting look legitimate.
+
+## Detection Pipeline
 
 ```
 Raw Input (text, URL, company, screenshot)
@@ -114,8 +122,8 @@ scamhire/
 ### 1. Clone & Set Up Environment
 
 ```bash
-git clone https://github.com/yourorg/scamhire.git
-cd scamhire
+git clone https://github.com/aaryanshrivastav/UnScamify_Hire.git
+cd UnScamify_Hire
 
 python -m venv venv
 # Windows
@@ -175,6 +183,19 @@ Test coverage spans entity extraction, all scoring engines, ML pipeline smoke te
 
 ---
 
+## MVP Deployment
+
+The recommended MVP deployment path is Docker Compose with one FastAPI container and one PostgreSQL container:
+
+```bash
+cp .env.example .env
+docker compose up --build -d
+```
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for architecture, environment variables, OCR options, and the production checklist.
+
+---
+
 ## Model Retraining Workflow
 
 1. **Export labeled feedback from DB to CSV:**
@@ -212,4 +233,4 @@ Test coverage spans entity extraction, all scoring engines, ML pipeline smoke te
 
 ## License
 
-MIT
+See the [MIT License](LICENSE) for details.

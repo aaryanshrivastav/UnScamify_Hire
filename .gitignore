@@ -1,4 +1,4 @@
-# ─── Python ───────────────────────────────────────────────────────────────────
+# Python bytecode and packaging
 __pycache__/
 *.py[cod]
 *$py.class
@@ -18,7 +18,7 @@ wheels/
 lib/
 lib64/
 
-# ─── Virtual Environments ─────────────────────────────────────────────────────
+# Virtual environments
 venv/
 .venv/
 env/
@@ -26,70 +26,61 @@ ENV/
 .env/
 .ENV/
 
-# ─── Environment Variables ────────────────────────────────────────────────────
+# Environment configuration
 .env
-# Keep the example file tracked:
 !.env.example
 
-# ─── ML Artifacts & Models ────────────────────────────────────────────────────
-# Ignore all trained model binaries — they are too large for version control
-# and must be generated via the retraining workflow.
+# ML model artifacts (exclude large binaries, track registry)
 app/ml/models/*.joblib
 app/ml/models/*.pkl
 app/ml/models/*.bin
-
-# DO track the registry and any seed/placeholder files:
 !app/ml/models/registry.json
 
-# ─── Training Data ────────────────────────────────────────────────────────────
+# Training data
 data/
 !data/.gitkeep
 
-# ─── Database ─────────────────────────────────────────────────────────────────
+# Database files
 *.db
 *.sqlite3
+fraud_db.sqlite
 
-# ─── Alembic Generated Versions (keep the folder; ignore auto-generated noise)
-# alembic/versions/*.py  ← uncomment if you want to exclude migration files
+# Output and runtime artifacts
+output/
+results/
+artifacts/
+cache/
 
-# ─── Testing & Coverage ───────────────────────────────────────────────────────
+# Testing and coverage
 .pytest_cache/
 .coverage
 coverage.xml
 htmlcov/
-*.log
 *.prof
 
-# ─── IDE & OS ─────────────────────────────────────────────────────────────────
+# IDE and editor
 .vscode/
 .idea/
 *.swp
 *.swo
+*~
 .DS_Store
 Thumbs.db
 ehthumbs.db
 desktop.ini
 
-# ─── Jupyter / Notebooks ──────────────────────────────────────────────────────
+# Jupyter notebooks
 .ipynb_checkpoints/
 *.ipynb
 
-# ─── EasyOCR / Torch model caches ────────────────────────────────────────────
-# EasyOCR downloads large model weights to a local cache directory
+# Model and data caches
 .EasyOCR/
-~/.EasyOCR/
-
-# ─── NLTK Data ────────────────────────────────────────────────────────────────
-# NLTK downloads corpora to a local data directory
 nltk_data/
 
-# ─── Logs ─────────────────────────────────────────────────────────────────────
+# Logs and temporary files
 logs/
 *.log
-
-# ─── Temporary Files ─────────────────────────────────────────────────────────
 tmp/
 temp/
 *.tmp
 *.bak
-*.swp

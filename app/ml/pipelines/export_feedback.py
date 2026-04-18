@@ -4,12 +4,10 @@ from sqlmodel import Session, create_engine, select
 from app.models.feedback import Feedback
 from app.models.case import Case
 from app.models.audit import EvaluationInput, EvaluationScore
-
-# Update with your DB URL
-DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://user:pass@localhost:5432/scamhire")
+from app.core.config import settings
 
 def export_feedback_to_csv():
-    engine = create_engine(DATABASE_URL)
+    engine = create_engine(settings.sync_database_url)
     
     with Session(engine) as session:
         # Join Feedback with scores and inputs
